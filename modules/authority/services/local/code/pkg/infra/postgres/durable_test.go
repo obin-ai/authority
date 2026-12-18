@@ -124,11 +124,20 @@ func held(pool *pgxpool.Pool) *postgres.Journal {
 // test binaries hold stores of their own on it at the same moment.
 func endSession(t *testing.T, owner *pgxpool.Pool) int {
 	t.Helper()
-	var ended int
-	if err := owner.QueryRow(context.Background(), `SELECT count(*) FROM (
-		SELECT pg_terminate_backend(pid) FROM pg_locks WHERE locktype = 'advisory' AND granted AND pid <> pg_backend_pid()
-		AND database = (SELECT oid FROM pg_database WHERE datname = current_database())) ended`).Scan(&ended); err != nil {
+	// Without a timeout PostgreSQL only acknowledges sending the signal.
+	// The successor must start after the old session has released its lock.
+	var holders, ended int
+	if err := owner.QueryRow(context.Background(), `
+		SELECT count(*), count(*) FILTER (WHERE pg_terminate_backend(pid, $1))
+		FROM (
+			SELECT DISTINCT pid FROM pg_locks
+			WHERE locktype = 'advisory' AND granted AND pid <> pg_backend_pid()
+			AND database = (SELECT oid FROM pg_database WHERE datname = current_database())
+		) holders`, testTakeover.Milliseconds()).Scan(&holders, &ended); err != nil {
 		t.Fatal(err)
+	}
+	if ended != holders {
+		t.Fatalf("PostgreSQL ended %d of %d lock holders", ended, holders)
 	}
 	return ended
 }
