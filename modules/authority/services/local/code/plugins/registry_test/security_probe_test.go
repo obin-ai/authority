@@ -34,9 +34,9 @@ import (
 	"connectrpc.com/connect"
 	"connectrpc.com/vanguard/vanguardgrpc"
 	"github.com/codefly-dev/authority/libraries/authority-core/go/domain"
-	delivery "github.com/codefly-dev/authority/libraries/delivery/go"
 	"github.com/codefly-dev/authority/libraries/solutionhost/go"
 	basev1 "github.com/codefly-dev/core/generated/go/codefly/base/v1"
+	delivery "github.com/obin-ai/authority/libraries/delivery/go"
 	"google.golang.org/grpc"
 	"google.golang.org/protobuf/proto"
 )

@@ -16,7 +16,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/codefly-dev/authority/libraries/delivery/go/ed25519strict"
+	"github.com/obin-ai/authority/libraries/delivery/go/ed25519strict"
 )
 
 // KeyKind is the platform's classification of a pinned signing key.

@@ -25,6 +25,8 @@ const (
 // A version as a go.mod or a tag writes one, with or without code marks.
 var versionShaped = regexp.MustCompile(`\bv[0-9]+\.[0-9]+\.[0-9]+[0-9A-Za-z.+-]*`)
 
+const upstreamModulePrefix = "github.com/codefly-dev/authority/"
+
 // RenderReleaseOrder is the release order as the README states it: every
 // library of the record in the record's order, what is released of it and
 // what is to come, then the tags to push after a merge, in order. It says
@@ -36,13 +38,19 @@ func RenderReleaseOrder(libraries []Library) string {
 	var toCome []Library
 	for i, l := range libraries {
 		released := "`" + l.Directory + "/" + l.Released + "`"
-		if module.IsPseudoVersion(l.Released) {
+		if l.Initial {
+			released = "first release pending"
+		} else if module.IsPseudoVersion(l.Released) {
 			released = "not tagged; required at `" + l.Released + "`"
 		}
 		next := "nothing: its tree is the one the released version carries"
 		if l.Next != l.Released {
-			toCome = append(toCome, l)
-			next = "`" + l.Directory + "/" + l.Next + "`"
+			if strings.HasPrefix(l.Module, upstreamModulePrefix) {
+				next = "local build pin only (upstream module) `" + l.Next + "`"
+			} else {
+				toCome = append(toCome, l)
+				next = "`" + l.Directory + "/" + l.Next + "`"
+			}
 			if l.Carries != "" {
 				next += ": " + l.Carries
 			}
@@ -51,7 +59,7 @@ func RenderReleaseOrder(libraries []Library) string {
 	}
 	b.WriteString("\n")
 	if len(toCome) == 0 {
-		b.WriteString("No tag is to come: every library's tree is the one its released version carries.\n")
+		b.WriteString("No local tag is pending.\n")
 		return b.String()
 	}
 	b.WriteString("Tags to push after the merge, in this order, each only once every one above it exists:\n\n")
@@ -61,7 +69,7 @@ func RenderReleaseOrder(libraries []Library) string {
 	// What follows the last tag, said where the tags are listed: the gate
 	// fails every checkout from the moment a version recorded as to come is
 	// a tag, and nothing but the record ends that.
-	b.WriteString("\nThen the record, at once and before any other pull request merges: in `" + ReleaseOrderFile + "` each of these becomes `released` (with `next` equal to it, its `carries` removed and its `tree` recorded), and this account is written again from it (`go run ./cmd/releaseorder -write` in `tools/packagegate`). From the first tag pushed until that pull request lands, the package gate fails every pull request, on purpose: a version recorded as to come is a tag already (`TestTheVersionsTheReleaseOrderNamesAreHeldToTheRepositorysTags`). So the tags are pushed when nothing else is waiting to merge, and the record is the next thing merged; a pull request open meanwhile is rebased on it.\n")
+	b.WriteString("\nThen the record, at once and before any other pull request merges: in `" + ReleaseOrderFile + "` each of these becomes `released` (with `next` equal to it, its `initial` and `carries` fields removed and its `tree` recorded), and this account is written again from it (`go run ./cmd/releaseorder -write` in `tools/packagegate`). From the first tag pushed until that pull request lands, the package gate fails every pull request, on purpose: a version recorded as to come is a tag already (`TestTheVersionsTheReleaseOrderNamesAreHeldToTheRepositorysTags`). So the tags are pushed when nothing else is waiting to merge, and the record is the next thing merged; a pull request open meanwhile is rebased on it.\n")
 	return b.String()
 }
 

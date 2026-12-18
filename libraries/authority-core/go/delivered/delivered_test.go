@@ -11,9 +11,9 @@ import (
 	"github.com/codefly-dev/authority/libraries/authority-core/go/delivered"
 	"github.com/codefly-dev/authority/libraries/authority-core/go/domain"
 	"github.com/codefly-dev/authority/libraries/authority-core/go/scope"
-	delivery "github.com/codefly-dev/authority/libraries/delivery/go"
 	"github.com/codefly-dev/authority/libraries/solutionhost/go"
 	basev1 "github.com/codefly-dev/core/generated/go/codefly/base/v1"
+	delivery "github.com/obin-ai/authority/libraries/delivery/go"
 )
 
 func ws(kind string, actions ...string) *basev1.WorkScopeV1 {

@@ -17,10 +17,10 @@ import (
 	"google.golang.org/grpc/test/bufconn"
 
 	conformance "github.com/codefly-dev/authority/libraries/conformance/go"
-	delivery "github.com/codefly-dev/authority/libraries/delivery/go"
 	"github.com/codefly-dev/authority/libraries/solutionhost/go"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
+	delivery "github.com/obin-ai/authority/libraries/delivery/go"
 
 	"gateway/pkg/business/testkit"
 	"gateway/pkg/framework"

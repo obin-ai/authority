@@ -43,6 +43,7 @@ func TestTheReleaseOrderRefuses(t *testing.T) {
 		return `{"module":"` + module + `","directory":"` + strings.TrimPrefix(directory, "uncarried:") + `","released":"` + released + `","next":"` + next + `"` + recorded + `}`
 	}
 	clientLibrary, hopLibrary := library(client, "libraries/client/go", "v0.4.0", "v0.5.0"), library(hop, "libraries/hop/go", "v0.4.0", "v0.5.0")
+	firstClient := `{"module":"` + client + `","directory":"libraries/client/go","initial":true,"next":"v0.1.0","carries":"first public version"}`
 	for name, tc := range map[string]struct {
 		order     string
 		hopMod    string
@@ -50,6 +51,26 @@ func TestTheReleaseOrderRefuses(t *testing.T) {
 		want      string
 		wantClean bool
 	}{
+		"a first release can be built from the checkout": {
+			order:     order(firstClient, hopLibrary),
+			hopMod:    "module " + hop + "\nrequire " + client + " v0.1.0\nreplace " + client + " => ../../client/go\n",
+			wantClean: true,
+		},
+		"a first release cannot point at another directory": {
+			order:  order(firstClient, hopLibrary),
+			hopMod: "module " + hop + "\nrequire " + client + " v0.1.0\nreplace " + client + " => ../../other/go\n",
+			want:   "has no released version",
+		},
+		"a first release is unavailable outside the checkout": {
+			order:  order(firstClient, hopLibrary),
+			hopMod: "module " + hop + "\nrequire " + client + " v0.0.1\n",
+			want:   "has no released version",
+		},
+		"a first release cannot claim a previous version": {
+			order:  order(strings.Replace(firstClient, `"initial":true`, `"initial":true,"released":"v0.0.1"`, 1), hopLibrary),
+			hopMod: "module " + hop + "\n",
+			want:   "initial",
+		},
 		"a module built against the checkout that requires the tag to come": {
 			order:     order(clientLibrary, hopLibrary),
 			hopMod:    "module " + hop + "\nrequire " + client + " v0.5.0\nreplace " + client + " => ../../client/go\n",
@@ -240,9 +261,19 @@ func unchecked(t *testing.T, format string, args ...any) {
 	t.Skipf("NOT checked: %s", what)
 }
 
-// tagged is whether this checkout has any of the repository's tags.
-func tagged(root string) bool {
-	out, err := exec.Command("git", "-C", root, "tag", "--list", "libraries/*").Output()
+// A tag belongs to the repository named by its Go module. A tag of the
+// original project must never count as an OBIN release of the same directory.
+const upstreamTags = "refs/authority/upstream/"
+
+func tagPrefix(l Library) string {
+	if strings.HasPrefix(l.Module, upstreamModulePrefix) {
+		return upstreamTags
+	}
+	return "refs/tags/"
+}
+
+func upstreamHistoryAvailable(root string) bool {
+	out, err := exec.Command("git", "-C", root, "for-each-ref", "--count=1", upstreamTags+"libraries/").Output()
 	return err == nil && len(strings.TrimSpace(string(out))) > 0
 }
 
@@ -282,7 +313,7 @@ func TestARecordedTreeIsTheOneItsCommitCarries(t *testing.T) {
 		}
 		commit := l.Released[strings.LastIndex(l.Released, "-")+1:]
 		if !module.IsPseudoVersion(l.Released) {
-			commit = strings.TrimPrefix(l.Module, "github.com/codefly-dev/authority/") + "/" + l.Released // its tag
+			commit = tagPrefix(l) + l.Directory + "/" + l.Released
 		}
 		recorded++
 		if err := exec.Command("git", "-C", root, "cat-file", "-e", commit+"^{commit}").Run(); err != nil {
@@ -336,8 +367,8 @@ func TestTheVersionsTheReleaseOrderNamesAreHeldToTheRepositorysTags(t *testing.T
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !tagged(root) {
-		unchecked(t, "this checkout has none of the repository's tags, so no released version was held to a tag and no version to come was checked for one")
+	if !upstreamHistoryAvailable(root) {
+		unchecked(t, "missing upstream release refs (see README.md for the fetch command)")
 	}
 	for _, missing := range unreleased(root, libraries) {
 		t.Errorf("%s: the release order records it as released, and this checkout has no such tag (fetch the repository's tags if it was cut since)", missing)
@@ -351,10 +382,10 @@ func TestTheVersionsTheReleaseOrderNamesAreHeldToTheRepositorysTags(t *testing.T
 func unreleased(root string, libraries []Library) []string {
 	var missing []string
 	for _, l := range libraries {
-		if module.IsPseudoVersion(l.Released) {
+		if l.Initial || module.IsPseudoVersion(l.Released) {
 			continue
 		}
-		if tag := l.Directory + "/" + l.Released; !isTag(root, tag) {
+		if tag := l.Directory + "/" + l.Released; !isTag(root, tagPrefix(l)+tag) {
 			missing = append(missing, tag)
 		}
 	}
@@ -365,10 +396,20 @@ func unreleased(root string, libraries []Library) []string {
 func taken(root string, libraries []Library) []string {
 	var exists []string
 	for _, l := range libraries {
+		if l.Initial {
+			// Any version, even a different one, contradicts an initial release.
+			tags, err := exec.Command("git", "-C", root, "for-each-ref", "--format=%(refname)", tagPrefix(l)+l.Directory+"/v*").Output()
+			if err != nil {
+				exists = append(exists, "cannot verify first release of "+l.Directory)
+			} else {
+				exists = append(exists, strings.Fields(string(tags))...)
+			}
+			continue
+		}
 		if l.Next == l.Released {
 			continue
 		}
-		if tag := l.Directory + "/" + l.Next; isTag(root, tag) {
+		if tag := l.Directory + "/" + l.Next; isTag(root, tagPrefix(l)+tag) {
 			exists = append(exists, tag)
 		}
 	}
@@ -376,28 +417,38 @@ func taken(root string, libraries []Library) []string {
 }
 
 func isTag(root, tag string) bool {
-	return exec.Command("git", "-C", root, "cat-file", "-e", "refs/tags/"+tag+"^{commit}").Run() == nil
+	return exec.Command("git", "-C", root, "cat-file", "-e", tag+"^{commit}").Run() == nil
 }
 
 func TestAVersionThatWasNeverTaggedAndOneThatAlreadyIsAreFound(t *testing.T) {
 	root := filepath.Join("..", "..")
-	if !isTag(root, "libraries/authority-client/go/v0.5.0") {
-		unchecked(t, "this checkout has none of the repository's tags to tell a tag from none")
+	if !isTag(root, upstreamTags+"libraries/authority-client/go/v0.5.0") {
+		unchecked(t, "missing upstream reference tag (see README.md for the fetch command)")
 	}
+	const client = upstreamModulePrefix + "libraries/authority-client/go"
 	got := unreleased(root, []Library{
-		{Directory: "libraries/authority-client/go", Released: "v0.5.0"},
-		{Directory: "libraries/authority-client/go", Released: "v0.4.7"},
+		{Module: client, Directory: "libraries/authority-client/go", Released: "v0.5.0"},
+		{Module: client, Directory: "libraries/authority-client/go", Released: "v0.4.7"},
 		{Directory: "libraries/resources/go", Released: "v0.0.0-20261209223401-7d5e322fb126"},
 	})
 	if len(got) != 1 || got[0] != "libraries/authority-client/go/v0.4.7" {
 		t.Fatalf("of a tag that exists, one that never did and an untagged library, the missing are %v", got)
 	}
 	got = taken(root, []Library{
-		{Directory: "libraries/authority-client/go", Released: "v0.4.0", Next: "v0.5.0"},
-		{Directory: "libraries/authority-client/go", Released: "v0.5.0", Next: "v0.5.0"},
-		{Directory: "libraries/authority-client/go", Released: "v0.5.0", Next: "v99.0.0"},
+		{Module: client, Directory: "libraries/authority-client/go", Released: "v0.4.0", Next: "v0.5.0"},
+		{Module: client, Directory: "libraries/authority-client/go", Released: "v0.5.0", Next: "v0.5.0"},
+		{Module: client, Directory: "libraries/authority-client/go", Released: "v0.5.0", Next: "v99.0.0"},
 	})
 	if len(got) != 1 || got[0] != "libraries/authority-client/go/v0.5.0" {
 		t.Fatalf("of a version to come that is a tag already, one released and one nobody cut, those taken are %v", got)
+	}
+}
+
+func TestReleaseTagsAreScopedToThePublishingRepository(t *testing.T) {
+	const dir = "libraries/delivery/go"
+	local := Library{Module: "github.com/obin-ai/authority/" + dir, Directory: dir}
+	upstream := Library{Module: "github.com/codefly-dev/authority/" + dir, Directory: dir}
+	if tagPrefix(local) != "refs/tags/" || tagPrefix(upstream) != upstreamTags {
+		t.Fatal("same directory has different release histories in the two repositories")
 	}
 }

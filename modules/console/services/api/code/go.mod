@@ -6,8 +6,8 @@ require (
 	buf.build/go/protovalidate v1.4.1
 	connectrpc.com/connect v1.21.1
 	connectrpc.com/vanguard v0.4.0
-	github.com/codefly-dev/authority/libraries/authority-client/go v0.6.0
-	github.com/codefly-dev/authority/libraries/hop/go v0.6.0
+	github.com/codefly-dev/authority/libraries/authority-client/go v0.7.0
+	github.com/codefly-dev/authority/libraries/hop/go v0.7.0
 	github.com/codefly-dev/core v0.19.42
 	github.com/codefly-dev/sdk-go v0.4.5-0.20261129203255-a159653e8d16
 	github.com/codefly-dev/service-postgres/libs/go v0.0.165
@@ -40,7 +40,6 @@ require (
 	github.com/antlr4-go/antlr/v4 v4.13.1 // indirect
 	github.com/cenkalti/backoff/v5 v5.0.3 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
-	github.com/codefly-dev/authority/libraries/delivery/go v0.1.0 // indirect
 	github.com/felixge/httpsnoop v1.1.0 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect
@@ -73,6 +72,7 @@ require (
 	github.com/jackc/pgx/v5 v5.13.0 // indirect
 	github.com/jackc/puddle/v2 v2.2.4 // indirect
 	github.com/kylelemons/godebug v1.1.0 // indirect
+	github.com/obin-ai/authority/libraries/delivery/go v0.1.0 // indirect
 	github.com/oklog/ulid/v2 v2.1.2 // indirect
 	github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c // indirect
 	github.com/pkg/errors v0.9.1 // indirect
@@ -111,4 +111,4 @@ replace github.com/codefly-dev/authority/libraries/hop/go => ../../../../../libr
 
 replace github.com/codefly-dev/authority/libraries/authority-client/go => ../../../../../libraries/authority-client/go
 
-replace github.com/codefly-dev/authority/libraries/delivery/go => ../../../../../libraries/delivery/go
+replace github.com/obin-ai/authority/libraries/delivery/go => ../../../../../libraries/delivery/go

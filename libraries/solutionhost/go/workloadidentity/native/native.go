@@ -33,8 +33,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/codefly-dev/authority/libraries/delivery/go/ed25519strict"
 	"github.com/codefly-dev/authority/libraries/solutionhost/go/workloadidentity"
+	"github.com/obin-ai/authority/libraries/delivery/go/ed25519strict"
 )
 
 // TokenLifetime is a credential's validity: the 600 s a cell asks the kubelet

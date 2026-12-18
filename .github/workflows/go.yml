@@ -86,6 +86,11 @@ jobs:
           # (TestARecordedTreeIsTheOneItsCommitCarries), and fails here
           # without it: that job alone is given the history.
           fetch-depth: ${{ matrix.module == 'tools/packagegate' && '0' || '1' }}
+      # The fork inherited commits but not the original Go modules' tags.
+      # Keep those refs out of refs/tags so an upstream tag cannot release OBIN.
+      - name: Fetch codefly-dev module history for the release gate
+        if: matrix.module == 'tools/packagegate'
+        run: git fetch --no-tags https://github.com/codefly-dev/authority.git 'refs/tags/libraries/*:refs/authority/upstream/libraries/*'
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         id: go
         with:

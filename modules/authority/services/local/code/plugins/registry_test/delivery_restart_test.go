@@ -13,7 +13,7 @@ import (
 	"strings"
 	"testing"
 
-	delivery "github.com/codefly-dev/authority/libraries/delivery/go"
+	delivery "github.com/obin-ai/authority/libraries/delivery/go"
 	"google.golang.org/protobuf/proto"
 
 	"github.com/codefly-dev/authority/libraries/authority-core/go/domain"

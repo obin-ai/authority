@@ -12,7 +12,7 @@ import (
 	"time"
 
 	"github.com/codefly-dev/authority/libraries/authority-client/go/refusal"
-	"github.com/codefly-dev/authority/libraries/delivery/go/ed25519strict"
+	"github.com/obin-ai/authority/libraries/delivery/go/ed25519strict"
 	"google.golang.org/grpc/metadata"
 )
 

@@ -17,8 +17,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/codefly-dev/authority/libraries/delivery/go/ed25519strict"
 	"github.com/codefly-dev/authority/libraries/solutionhost/go"
+	"github.com/obin-ai/authority/libraries/delivery/go/ed25519strict"
 )
 
 // TrustAnchorEnvironment names the directory the run writes the policy into.

@@ -7,20 +7,20 @@ require (
 	buf.build/go/protovalidate v1.4.1
 	connectrpc.com/connect v1.21.1
 	connectrpc.com/vanguard v0.4.0
-	github.com/codefly-dev/authority/libraries/authority-client/go v0.6.0
-	github.com/codefly-dev/authority/libraries/authority-core/go v0.7.0
-	github.com/codefly-dev/authority/libraries/conformance/go v0.4.1
-	github.com/codefly-dev/authority/libraries/delivery/go v0.1.0
+	github.com/codefly-dev/authority/libraries/authority-client/go v0.7.0
+	github.com/codefly-dev/authority/libraries/authority-core/go v0.8.0
+	github.com/codefly-dev/authority/libraries/conformance/go v0.5.0
 	github.com/codefly-dev/authority/libraries/fixture-composition/go v0.1.0
-	github.com/codefly-dev/authority/libraries/hop/go v0.6.0
+	github.com/codefly-dev/authority/libraries/hop/go v0.7.0
 	github.com/codefly-dev/authority/libraries/resources/go v0.0.0-20261209223401-7d5e322fb126
-	github.com/codefly-dev/authority/libraries/solutionhost/go v0.2.0
+	github.com/codefly-dev/authority/libraries/solutionhost/go v0.3.0
 	github.com/codefly-dev/core v0.19.42
 	github.com/codefly-dev/sdk-go v0.4.5-0.20261129203255-a159653e8d16
 	github.com/codefly-dev/service-postgres/libs/go v0.0.165
 	github.com/google/uuid v1.6.0
 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0
 	github.com/jackc/pgx/v5 v5.13.0
+	github.com/obin-ai/authority/libraries/delivery/go v0.1.0
 	github.com/rs/cors v1.11.1
 	go.yaml.in/yaml/v3 v3.0.6
 	golang.org/x/net v0.63.0
@@ -118,7 +118,7 @@ require (
 
 replace github.com/codefly-dev/authority/libraries/conformance/go => ../../../../../libraries/conformance/go
 
-replace github.com/codefly-dev/authority/libraries/delivery/go => ../../../../../libraries/delivery/go
+replace github.com/obin-ai/authority/libraries/delivery/go => ../../../../../libraries/delivery/go
 
 replace github.com/codefly-dev/authority/libraries/resources/go => ../../../../../libraries/resources/go
 

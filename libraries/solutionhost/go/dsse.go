@@ -12,7 +12,7 @@ import (
 	"io"
 	"strconv"
 
-	"github.com/codefly-dev/authority/libraries/delivery/go/ed25519strict"
+	"github.com/obin-ai/authority/libraries/delivery/go/ed25519strict"
 )
 
 // PayloadTypeModuleManifest identifies a canonical module manifest in DSSE.

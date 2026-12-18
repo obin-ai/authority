@@ -12,8 +12,8 @@ import (
 	authorityv1 "gateway/pkg/gen/host/authority/v1"
 	compositionv1 "gateway/pkg/gen/host/composition/v1"
 
-	delivery "github.com/codefly-dev/authority/libraries/delivery/go"
 	"github.com/codefly-dev/authority/libraries/solutionhost/go"
+	delivery "github.com/obin-ai/authority/libraries/delivery/go"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"

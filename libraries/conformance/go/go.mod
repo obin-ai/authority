@@ -3,9 +3,9 @@ module github.com/codefly-dev/authority/libraries/conformance/go
 go 1.27.4
 
 require (
-	github.com/codefly-dev/authority/libraries/authority-client/go v0.6.0
+	github.com/codefly-dev/authority/libraries/authority-client/go v0.7.0
 	github.com/codefly-dev/authority/libraries/resources/go v0.0.0-20261129221315-a99d7c853884
-	github.com/codefly-dev/authority/libraries/solutionhost/go v0.2.0
+	github.com/codefly-dev/authority/libraries/solutionhost/go v0.3.0
 	github.com/codefly-dev/core v0.19.42
 	github.com/google/uuid v1.6.0
 	google.golang.org/grpc v1.85.0
@@ -20,7 +20,6 @@ require (
 	github.com/Masterminds/semver v1.5.0 // indirect
 	github.com/Masterminds/semver/v3 v3.5.0 // indirect
 	github.com/antlr4-go/antlr/v4 v4.13.1 // indirect
-	github.com/codefly-dev/authority/libraries/delivery/go v0.1.0 // indirect
 	github.com/go-openapi/analysis v1.0.1 // indirect
 	github.com/go-openapi/errors v0.22.9 // indirect
 	github.com/go-openapi/jsonpointer v1.0.2 // indirect
@@ -42,6 +41,7 @@ require (
 	github.com/google/go-querystring v1.2.0 // indirect
 	github.com/hashicorp/errwrap v1.1.0 // indirect
 	github.com/hashicorp/go-multierror v1.1.1 // indirect
+	github.com/obin-ai/authority/libraries/delivery/go v0.1.0 // indirect
 	github.com/oklog/ulid/v2 v2.1.2 // indirect
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.3 // indirect
@@ -66,4 +66,4 @@ replace github.com/codefly-dev/authority/libraries/solutionhost/go => ../../solu
 // docs/release-order.json, held by tools/packagegate.
 replace github.com/codefly-dev/authority/libraries/authority-client/go => ../../authority-client/go
 
-replace github.com/codefly-dev/authority/libraries/delivery/go => ../../delivery/go
+replace github.com/obin-ai/authority/libraries/delivery/go => ../../delivery/go
