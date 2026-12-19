@@ -25,21 +25,21 @@
     {
       "module": "github.com/codefly-dev/authority/libraries/solutionhost/go",
       "directory": "libraries/solutionhost/go",
-      "released": "v0.2.0",
-      "next": "v0.3.0",
+      "released": "v0.3.0",
+      "next": "v0.4.0",
       "carries": "Use the independent delivery verifier."
     },
     {
       "module": "github.com/codefly-dev/authority/libraries/authority-client/go",
       "directory": "libraries/authority-client/go",
-      "released": "v0.6.0",
-      "next": "v0.7.0",
+      "released": "v0.7.0",
+      "next": "v0.8.0",
       "carries": "Share strict signature verification with delivery."
     },
     {
       "module": "github.com/codefly-dev/authority/libraries/hop/go",
       "directory": "libraries/hop/go",
-      "released": "v0.6.0",
+      "released": "v0.6.2",
       "next": "v0.7.0",
       "carries": "Use the independent signature verifier and updated client."
     },
@@ -53,14 +53,14 @@
     {
       "module": "github.com/codefly-dev/authority/libraries/authority-core/go",
       "directory": "libraries/authority-core/go",
-      "released": "v0.7.0",
+      "released": "v0.7.2",
       "next": "v0.8.0",
       "carries": "Use the OBIN delivery module through the updated Authority libraries."
     },
     {
       "module": "github.com/codefly-dev/authority/libraries/conformance/go",
       "directory": "libraries/conformance/go",
-      "released": "v0.4.1",
+      "released": "v0.4.2",
       "next": "v0.5.0",
       "carries": "Use the OBIN delivery module through the updated Authority libraries."
     }
