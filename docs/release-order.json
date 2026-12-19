@@ -11,16 +11,16 @@
     {
       "module": "github.com/obin-ai/authority/libraries/delivery/go",
       "directory": "libraries/delivery/go",
+      "released": "v0.1.0",
       "next": "v0.1.0",
-      "initial": true,
-      "carries": "Independent signing and verification of Authority policy documents."
+      "tree": "sha256:984c86a2cecb7ea78ab4ca8de13de4d7351ab7a82b7bc51f0568705fa8aa02b6"
     },
     {
       "module": "github.com/obin-ai/authority/libraries/credentials/go",
       "directory": "libraries/credentials/go",
+      "released": "v0.1.0",
       "next": "v0.1.0",
-      "initial": true,
-      "carries": "The shared credential binding, issuer, verifier and conformance kit."
+      "tree": "sha256:589820a4e110ac0048613b0f8027b3a9d02c75eb2097c26c6e94d557111adbed"
     },
     {
       "module": "github.com/codefly-dev/authority/libraries/solutionhost/go",
