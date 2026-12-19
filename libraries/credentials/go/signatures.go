@@ -27,6 +27,9 @@ func keyAlgorithm(key crypto.PublicKey) (string, error) {
 		if len(k) != ed25519.PublicKeySize {
 			return "", fmt.Errorf("Ed25519 public key is %d bytes, not %d", len(k), ed25519.PublicKeySize)
 		}
+		if err := ed25519strict.CheckPublicKey(k); err != nil {
+			return "", err
+		}
 		return Algorithm, nil
 	case *mldsa.PublicKey:
 		if isMLDSA87(k) {
