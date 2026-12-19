@@ -23,8 +23,8 @@ import (
 
 	"github.com/codefly-dev/authority/libraries/authority-core/go/memstore"
 	conformance "github.com/codefly-dev/authority/libraries/conformance/go"
-	delivery "github.com/codefly-dev/authority/libraries/delivery/go"
 	"github.com/codefly-dev/authority/libraries/solutionhost/go"
+	delivery "github.com/obin-ai/authority/libraries/delivery/go"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/metadata"

@@ -25,7 +25,6 @@ import (
 
 	"github.com/codefly-dev/authority/libraries/authority-core/go/authority"
 	"github.com/codefly-dev/authority/libraries/authority-core/go/domain"
-	signing "github.com/codefly-dev/authority/libraries/delivery/go"
 	solutionhost "github.com/codefly-dev/authority/libraries/solutionhost/go"
 	"github.com/codefly-dev/authority/libraries/solutionhost/go/workloadidentity"
 	"github.com/codefly-dev/authority/libraries/solutionhost/go/workloadidentity/native"
@@ -33,6 +32,7 @@ import (
 	basev1 "github.com/codefly-dev/core/generated/go/codefly/base/v1"
 	"github.com/codefly-dev/core/resources"
 	codefly "github.com/codefly-dev/sdk-go"
+	signing "github.com/obin-ai/authority/libraries/delivery/go"
 	"google.golang.org/protobuf/proto"
 )
 

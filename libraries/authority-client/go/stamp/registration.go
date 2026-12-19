@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/codefly-dev/authority/libraries/delivery/go/ed25519strict"
+	"github.com/obin-ai/authority/libraries/delivery/go/ed25519strict"
 )
 
 // RegistrationWindow is how long a registration proof stays fresh: an

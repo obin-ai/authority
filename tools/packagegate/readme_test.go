@@ -45,7 +45,7 @@ Tags to push after the merge, in this order, each only once every one above it e
 1. ` + "`libraries/client/go/v0.5.1`" + `
 2. ` + "`libraries/hop/go/v0.6.0`" + `
 
-Then the record, at once and before any other pull request merges: in ` + "`docs/release-order.json`" + ` each of these becomes ` + "`released`" + ` (with ` + "`next`" + ` equal to it, its ` + "`carries`" + ` removed and its ` + "`tree`" + ` recorded), and this account is written again from it (` + "`go run ./cmd/releaseorder -write`" + ` in ` + "`tools/packagegate`" + `). From the first tag pushed until that pull request lands, the package gate fails every pull request, on purpose: a version recorded as to come is a tag already (` + "`TestTheVersionsTheReleaseOrderNamesAreHeldToTheRepositorysTags`" + `). So the tags are pushed when nothing else is waiting to merge, and the record is the next thing merged; a pull request open meanwhile is rebased on it.
+Then the record, at once and before any other pull request merges: in ` + "`docs/release-order.json`" + ` each of these becomes ` + "`released`" + ` (with ` + "`next`" + ` equal to it, its ` + "`initial` and `carries`" + ` fields removed and its ` + "`tree`" + ` recorded), and this account is written again from it (` + "`go run ./cmd/releaseorder -write`" + ` in ` + "`tools/packagegate`" + `). From the first tag pushed until that pull request lands, the package gate fails every pull request, on purpose: a version recorded as to come is a tag already (` + "`TestTheVersionsTheReleaseOrderNamesAreHeldToTheRepositorysTags`" + `). So the tags are pushed when nothing else is waiting to merge, and the record is the next thing merged; a pull request open meanwhile is rebased on it.
 `
 	readme := func(before, block, after string) string {
 		return "# a repository\n\n`libraries/hop/go/v9.9.9` was a tag long ago, and is no part of the account.\n\n" +
@@ -188,7 +188,17 @@ func TestTheReleaseOrderIsWrittenIntoTheReadmeFromTheRecord(t *testing.T) {
 		t.Fatal(err)
 	}
 	written, _ = os.ReadFile(filepath.Join(root, ReleaseOrderReadme))
-	if !strings.Contains(string(written), "No tag is to come") || strings.Contains(string(written), "Tags to push") {
+	if !strings.Contains(string(written), "No local tag is pending") || strings.Contains(string(written), "Tags to push") {
 		t.Fatalf("with nothing to come the README reads:\n%s", written)
+	}
+}
+
+func TestReleaseInstructionsOnlyPublishModulesOwnedHere(t *testing.T) {
+	got := RenderReleaseOrder([]Library{
+		{Module: "github.com/obin-ai/authority/libraries/delivery/go", Directory: "libraries/delivery/go", Initial: true, Next: "v0.1.0"},
+		{Module: "github.com/codefly-dev/authority/libraries/hop/go", Directory: "libraries/hop/go", Released: "v0.6.0", Next: "v0.7.0"},
+	})
+	if !strings.Contains(got, "1. `libraries/delivery/go/v0.1.0`") || strings.Contains(got, "libraries/hop/go/v0.7.0") || !strings.Contains(got, "local build pin only (upstream module) `v0.7.0`") {
+		t.Fatalf("release list must distinguish OBIN tags from upstream pins:\n%s", got)
 	}
 }

@@ -14,7 +14,7 @@ import (
 	"crypto/x509"
 	"encoding/pem"
 	"fmt"
-	delivery "github.com/codefly-dev/authority/libraries/delivery/go"
+	delivery "github.com/obin-ai/authority/libraries/delivery/go"
 	"os"
 	"path/filepath"
 	"runtime"

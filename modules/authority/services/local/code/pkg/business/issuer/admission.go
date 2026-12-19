@@ -13,8 +13,8 @@ import (
 	"github.com/codefly-dev/authority/libraries/authority-client/go/stamp"
 	"github.com/codefly-dev/authority/libraries/authority-core/go/domain"
 	"github.com/codefly-dev/authority/libraries/authority-core/go/memstore"
-	"github.com/codefly-dev/authority/libraries/delivery/go/ed25519strict"
 	"github.com/codefly-dev/core/workcontext"
+	"github.com/obin-ai/authority/libraries/delivery/go/ed25519strict"
 
 	authorityv1 "gateway/pkg/gen/host/authority/v1"
 )

@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	"golang.org/x/mod/modfile"
+	"golang.org/x/mod/module"
 	"golang.org/x/mod/semver"
 )
 
@@ -27,7 +28,10 @@ type Library struct {
 	Directory string `json:"directory"`
 	// Released is the last version that exists: a tag, or for a module that
 	// is not tagged the pseudo-version of a commit on main.
-	Released string `json:"released"`
+	Released string `json:"released,omitempty"`
+	// Initial identifies a new module path for which no version exists yet.
+	// Only a consumer building from this checkout may require it.
+	Initial bool `json:"initial,omitempty"`
 	// Next is the version that carries the tree as it stands. It is Released
 	// when the tree is the one Released carries, which Tree proves; otherwise
 	// the tag to come.
@@ -100,7 +104,12 @@ func ReleaseOrder(root string) ([]string, error) {
 		}
 		directories[l.Directory] = true
 		position[l.Module] = i
-		if !semver.IsValid(l.Released) || !semver.IsValid(l.Next) || semver.Compare(l.Next, l.Released) < 0 {
+		if l.Initial {
+			if l.Released != "" || l.Tree != "" || !semver.IsValid(l.Next) || module.IsPseudoVersion(l.Next) {
+				broken = append(broken, fmt.Sprintf("%s: %s initial release requires a next tag and no released version or tree", ReleaseOrderFile, l.Module))
+				continue
+			}
+		} else if !semver.IsValid(l.Released) || !semver.IsValid(l.Next) || semver.Compare(l.Next, l.Released) < 0 {
 			broken = append(broken, fmt.Sprintf("%s: %s is released at %q and next %q; both are versions and next is not before released", ReleaseOrderFile, l.Module, l.Released, l.Next))
 		}
 		declared, err := readModule(filepath.Join(root, l.Directory, "go.mod"))
@@ -154,7 +163,7 @@ func ReleaseOrder(root string) ([]string, error) {
 		name, _ := filepath.Rel(root, path)
 		replaced := map[string]bool{}
 		for _, r := range mod.Replace {
-			if r.New.Version == "" {
+			if r.New.Version == "" && r.Old.Version == "" && filepath.Join(filepath.Dir(path), r.New.Path) == local[r.Old.Path] {
 				replaced[r.Old.Path] = true
 			}
 		}
@@ -168,6 +177,8 @@ func ReleaseOrder(root string) ([]string, error) {
 			}
 			l := libraries[at]
 			switch {
+			case l.Initial && !replaced[l.Module]:
+				broken = append(broken, fmt.Sprintf("%s requires %s without a local replacement, but it has no released version", name, l.Module))
 			case replaced[l.Module] && r.Mod.Version != l.Next:
 				broken = append(broken, fmt.Sprintf("%s builds %s from this checkout and requires %s; the version that carries what it builds against is %s, and a consumer reads the require alone", name, l.Module, r.Mod.Version, l.Next))
 			case !replaced[l.Module] && semver.Compare(r.Mod.Version, l.Released) > 0:

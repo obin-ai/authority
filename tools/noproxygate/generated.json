@@ -18,6 +18,7 @@
   "libraries/authority-client/go/gen/host/notification/v1/notification_grpc.pb.go": "032d71e4fb91e5e2cd251401b128985ac3f009c85d13a808926a3b6d9b7bf8f9",
   "libraries/authority-client/go/gen/host/session/v1/session.pb.go": "3c9031f476cd82c06d5fad758dddb0e331c6d244a0d522342fdb096a709341fa",
   "libraries/authority-client/go/gen/host/session/v1/session_grpc.pb.go": "0cc73dbdc3e81fbe9290cdc9918136617ed3f38704562d351f26c21034ddbb5c",
+  "libraries/credentials/go/claims/work_context.pb.go": "3fe929d3a30982f06b894ccccf67e9a7d47f689dd160e872f39d3a94ed6e833c",
   "libraries/hop/go/gen/authority/hop/v1/policy.pb.go": "5fd68bf5d0cac6473d6b5f81a7ce0ee282b89b0f3499aeee55e890e2b572301c",
   "modules/authority/services/hop/code/external/authority/local/authority_local_grpc.pb.go": "5ad59462520ad3c11de5aab633570b1477422c732acd7cfb64aa72f084bbc9d4",
   "modules/authority/services/hop/code/external/authority/local/authority_local_grpc_grpc.pb.go": "9ec8c16a161563a6bad7911b946ea6e317763232464c5a65a6b62bcf959af48b",

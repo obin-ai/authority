@@ -4,8 +4,8 @@ go 1.27.4
 
 require (
 	connectrpc.com/connect v1.21.1
-	github.com/codefly-dev/authority/libraries/authority-client/go v0.6.0
-	github.com/codefly-dev/authority/libraries/hop/go v0.6.0
+	github.com/codefly-dev/authority/libraries/authority-client/go v0.8.0
+	github.com/codefly-dev/authority/libraries/hop/go v0.7.0
 	github.com/codefly-dev/core v0.19.42
 	github.com/codefly-dev/sdk-go v0.4.5-0.20261129203255-a159653e8d16
 	github.com/google/uuid v1.6.0
@@ -23,7 +23,6 @@ require (
 	github.com/antlr4-go/antlr/v4 v4.13.1 // indirect
 	github.com/cenkalti/backoff/v5 v5.0.3 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
-	github.com/codefly-dev/authority/libraries/delivery/go v0.1.0 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect
 	github.com/go-openapi/analysis v1.0.1 // indirect
@@ -45,6 +44,7 @@ require (
 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0 // indirect
 	github.com/hashicorp/errwrap v1.1.0 // indirect
 	github.com/hashicorp/go-multierror v1.1.1 // indirect
+	github.com/obin-ai/authority/libraries/delivery/go v0.1.0 // indirect
 	github.com/oklog/ulid/v2 v2.1.2 // indirect
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.3 // indirect
@@ -76,4 +76,4 @@ replace github.com/codefly-dev/authority/libraries/authority-client/go => ../../
 
 replace github.com/codefly-dev/authority/libraries/hop/go => ../../../../../libraries/hop/go
 
-replace github.com/codefly-dev/authority/libraries/delivery/go => ../../../../../libraries/delivery/go
+replace github.com/obin-ai/authority/libraries/delivery/go => ../../../../../libraries/delivery/go

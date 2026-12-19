@@ -1071,6 +1071,27 @@ Left, outside this repository:
 - **Python and TypeScript** carry the new fields in their generated
   bindings; the in-process enforcer exists in Go alone.
 
+### OBIN credential releases
+
+The first two OBIN libraries are delivery and credentials. Delivery owns the
+strict signature check. Credentials owns the Work Context binding, issuer,
+verifier and conformance vectors. Build them without Core. Consumers still
+using Core’s original binding must wait for Core to adopt the aliases before
+linking both APIs into one process. Registering both generated descriptors
+in the same process would fail at startup.
+
+The fork inherited commits, but its tags are independent. Fetch the original
+library tags into a separate namespace before running the package gate.
+
+```sh
+git fetch --no-tags https://github.com/codefly-dev/authority.git 'refs/tags/libraries/*:refs/authority/upstream/libraries/*'
+```
+
+The gate checks existing upstream releases there and OBIN releases in local
+tags. A version marked as a local build pin names a dependency resolved by
+a checkout replacement. Only the upstream owner can publish that module.
+Release the OBIN modules in the generated list below before updating Core.
+
 **Release order.** A module here that builds another from this checkout (a
 `replace` to its directory) is built against that module's tree, and a
 consumer outside this repository reads its `require` and never its `replace`.
@@ -1096,15 +1117,21 @@ What the file records now, written from it and never by hand:
 | Order | Library | Released | To come |
 | --- | --- | --- | --- |
 | 1 | `libraries/resources/go` | not tagged; required at `v0.0.0-20261209223401-7d5e322fb126` | nothing: its tree is the one the released version carries |
-| 2 | `libraries/delivery/go` | `libraries/delivery/go/v0.1.0` | nothing: its tree is the one the released version carries |
-| 3 | `libraries/solutionhost/go` | `libraries/solutionhost/go/v0.2.0` | nothing: its tree is the one the released version carries |
-| 4 | `libraries/authority-client/go` | `libraries/authority-client/go/v0.6.0` | nothing: its tree is the one the released version carries |
-| 5 | `libraries/hop/go` | `libraries/hop/go/v0.6.0` | nothing: its tree is the one the released version carries |
-| 6 | `libraries/fixture-composition/go` | `libraries/fixture-composition/go/v0.1.0` | nothing: its tree is the one the released version carries |
-| 7 | `libraries/authority-core/go` | `libraries/authority-core/go/v0.7.0` | nothing: its tree is the one the released version carries |
-| 8 | `libraries/conformance/go` | `libraries/conformance/go/v0.4.1` | nothing: its tree is the one the released version carries |
+| 2 | `libraries/delivery/go` | first release pending | `libraries/delivery/go/v0.1.0`: Independent signing and verification of Authority policy documents. |
+| 3 | `libraries/credentials/go` | first release pending | `libraries/credentials/go/v0.1.0`: The shared credential binding, issuer, verifier and conformance kit. |
+| 4 | `libraries/solutionhost/go` | `libraries/solutionhost/go/v0.3.0` | local build pin only (upstream module) `v0.4.0`: Use the independent delivery verifier. |
+| 5 | `libraries/authority-client/go` | `libraries/authority-client/go/v0.7.0` | local build pin only (upstream module) `v0.8.0`: Share strict signature verification with delivery. |
+| 6 | `libraries/hop/go` | `libraries/hop/go/v0.6.2` | local build pin only (upstream module) `v0.7.0`: Use the independent signature verifier and updated client. |
+| 7 | `libraries/fixture-composition/go` | `libraries/fixture-composition/go/v0.1.0` | nothing: its tree is the one the released version carries |
+| 8 | `libraries/authority-core/go` | `libraries/authority-core/go/v0.7.2` | local build pin only (upstream module) `v0.8.0`: Use the OBIN delivery module through the updated Authority libraries. |
+| 9 | `libraries/conformance/go` | `libraries/conformance/go/v0.4.2` | local build pin only (upstream module) `v0.5.0`: Use the OBIN delivery module through the updated Authority libraries. |
 
-No tag is to come: every library's tree is the one its released version carries.
+Tags to push after the merge, in this order, each only once every one above it exists:
+
+1. `libraries/delivery/go/v0.1.0`
+2. `libraries/credentials/go/v0.1.0`
+
+Then the record, at once and before any other pull request merges: in `docs/release-order.json` each of these becomes `released` (with `next` equal to it, its `initial` and `carries` fields removed and its `tree` recorded), and this account is written again from it (`go run ./cmd/releaseorder -write` in `tools/packagegate`). From the first tag pushed until that pull request lands, the package gate fails every pull request, on purpose: a version recorded as to come is a tag already (`TestTheVersionsTheReleaseOrderNamesAreHeldToTheRepositorysTags`). So the tags are pushed when nothing else is waiting to merge, and the record is the next thing merged; a pull request open meanwhile is rebased on it.
 <!-- release-order:end -->
 
 Once a tag is pushed, `released` is set to it in the file (and `carries`

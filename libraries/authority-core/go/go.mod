@@ -3,14 +3,14 @@ module github.com/codefly-dev/authority/libraries/authority-core/go
 go 1.27.4
 
 require (
-	github.com/codefly-dev/authority/libraries/authority-client/go v0.6.0
-	github.com/codefly-dev/authority/libraries/delivery/go v0.1.0
-	github.com/codefly-dev/authority/libraries/hop/go v0.6.0
+	github.com/codefly-dev/authority/libraries/authority-client/go v0.8.0
+	github.com/codefly-dev/authority/libraries/hop/go v0.7.0
 	github.com/codefly-dev/authority/libraries/resources/go v0.0.0-20261129221315-a99d7c853884
-	github.com/codefly-dev/authority/libraries/solutionhost/go v0.2.0
+	github.com/codefly-dev/authority/libraries/solutionhost/go v0.4.0
 	github.com/codefly-dev/core v0.19.42
 	github.com/google/go-cmp v0.7.0
 	github.com/google/uuid v1.6.0
+	github.com/obin-ai/authority/libraries/delivery/go v0.1.0
 	github.com/stretchr/testify v1.12.1
 	google.golang.org/grpc v1.85.0
 	google.golang.org/protobuf v1.36.12
@@ -72,4 +72,4 @@ replace github.com/codefly-dev/authority/libraries/hop/go => ../../hop/go
 // (enforce), so this module is too: see docs/release-order.json.
 replace github.com/codefly-dev/authority/libraries/authority-client/go => ../../authority-client/go
 
-replace github.com/codefly-dev/authority/libraries/delivery/go => ../../delivery/go
+replace github.com/obin-ai/authority/libraries/delivery/go => ../../delivery/go
