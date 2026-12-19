@@ -1117,8 +1117,8 @@ What the file records now, written from it and never by hand:
 | Order | Library | Released | To come |
 | --- | --- | --- | --- |
 | 1 | `libraries/resources/go` | not tagged; required at `v0.0.0-20261209223401-7d5e322fb126` | nothing: its tree is the one the released version carries |
-| 2 | `libraries/delivery/go` | first release pending | `libraries/delivery/go/v0.1.0`: Independent signing and verification of Authority policy documents. |
-| 3 | `libraries/credentials/go` | first release pending | `libraries/credentials/go/v0.1.0`: The shared credential binding, issuer, verifier and conformance kit. |
+| 2 | `libraries/delivery/go` | `libraries/delivery/go/v0.1.0` | nothing: its tree is the one the released version carries |
+| 3 | `libraries/credentials/go` | `libraries/credentials/go/v0.1.0` | nothing: its tree is the one the released version carries |
 | 4 | `libraries/solutionhost/go` | `libraries/solutionhost/go/v0.3.0` | local build pin only (upstream module) `v0.4.0`: Use the independent delivery verifier. |
 | 5 | `libraries/authority-client/go` | `libraries/authority-client/go/v0.7.0` | local build pin only (upstream module) `v0.8.0`: Share strict signature verification with delivery. |
 | 6 | `libraries/hop/go` | `libraries/hop/go/v0.6.2` | local build pin only (upstream module) `v0.7.0`: Use the independent signature verifier and updated client. |
@@ -1126,12 +1126,7 @@ What the file records now, written from it and never by hand:
 | 8 | `libraries/authority-core/go` | `libraries/authority-core/go/v0.7.2` | local build pin only (upstream module) `v0.8.0`: Use the OBIN delivery module through the updated Authority libraries. |
 | 9 | `libraries/conformance/go` | `libraries/conformance/go/v0.4.2` | local build pin only (upstream module) `v0.5.0`: Use the OBIN delivery module through the updated Authority libraries. |
 
-Tags to push after the merge, in this order, each only once every one above it exists:
-
-1. `libraries/delivery/go/v0.1.0`
-2. `libraries/credentials/go/v0.1.0`
-
-Then the record, at once and before any other pull request merges: in `docs/release-order.json` each of these becomes `released` (with `next` equal to it, its `initial` and `carries` fields removed and its `tree` recorded), and this account is written again from it (`go run ./cmd/releaseorder -write` in `tools/packagegate`). From the first tag pushed until that pull request lands, the package gate fails every pull request, on purpose: a version recorded as to come is a tag already (`TestTheVersionsTheReleaseOrderNamesAreHeldToTheRepositorysTags`). So the tags are pushed when nothing else is waiting to merge, and the record is the next thing merged; a pull request open meanwhile is rebased on it.
+No local tag is pending.
 <!-- release-order:end -->
 
 Once a tag is pushed, `released` is set to it in the file (and `carries`
