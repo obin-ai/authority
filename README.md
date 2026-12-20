@@ -1121,7 +1121,7 @@ What the file records now, written from it and never by hand:
 | 3 | `libraries/credentials/go` | `libraries/credentials/go/v0.1.0` | nothing: its tree is the one the released version carries |
 | 4 | `libraries/solutionhost/go` | `libraries/solutionhost/go/v0.3.0` | local build pin only (upstream module) `v0.4.0`: Use the independent delivery verifier. |
 | 5 | `libraries/authority-client/go` | `libraries/authority-client/go/v0.7.0` | local build pin only (upstream module) `v0.8.0`: Share strict signature verification with delivery. |
-| 6 | `libraries/hop/go` | `libraries/hop/go/v0.6.2` | local build pin only (upstream module) `v0.7.0`: Use the independent signature verifier and updated client. |
+| 6 | `libraries/hop/go` | `libraries/hop/go/v0.6.2` | local build pin only (upstream module) `v0.7.0`: Use the independent signature verifier and updated client. Strip caller identity assertions and credential aliases on both transports. |
 | 7 | `libraries/fixture-composition/go` | `libraries/fixture-composition/go/v0.1.0` | nothing: its tree is the one the released version carries |
 | 8 | `libraries/authority-core/go` | `libraries/authority-core/go/v0.7.2` | local build pin only (upstream module) `v0.8.0`: Use the OBIN delivery module through the updated Authority libraries. |
 | 9 | `libraries/conformance/go` | `libraries/conformance/go/v0.4.2` | local build pin only (upstream module) `v0.5.0`: Use the OBIN delivery module through the updated Authority libraries. |
