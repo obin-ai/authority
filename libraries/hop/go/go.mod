@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	connectrpc.com/connect v1.21.1
-	github.com/codefly-dev/authority/libraries/authority-client/go v0.8.0
+	github.com/codefly-dev/authority/libraries/authority-client/go v0.9.0-obin.1
 	github.com/codefly-dev/core v0.19.42
 	github.com/jackc/pgx/v5 v5.11.0
 	github.com/obin-ai/authority/libraries/delivery/go v0.1.0
