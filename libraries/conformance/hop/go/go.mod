@@ -3,7 +3,7 @@ module github.com/codefly-dev/authority/libraries/conformance/hop/go
 go 1.27.4
 
 require (
-	github.com/codefly-dev/authority/libraries/authority-client/go v0.8.0
+	github.com/codefly-dev/authority/libraries/authority-client/go v0.9.0-obin.1
 	github.com/codefly-dev/authority/libraries/hop/go v0.7.0
 	github.com/codefly-dev/core v0.19.42
 	google.golang.org/grpc v1.85.0
